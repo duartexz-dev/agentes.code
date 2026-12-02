@@ -2,6 +2,16 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
+> **FALHANDO — última verificação: 02/12/2026.**
+> 
+> A execução manual mais recente ([workflow run #46805143533](https://github.com/duartexz-dev/agentes.code/actions/runs/46805143533), 02/12/2026) falhou durante o checkout, antes dos testes, da descoberta dos repositórios e da geração do catálogo.
+>
+> **Causa ainda não identificada:** o log registra `fatal: could not read Username for 'https://github.com': terminal prompts disabled` ao executar `git fetch`. A evidência não permite determinar se `CATALOG_WRITE_TOKEN` está ausente, expirado ou sem a permissão necessária; nenhum valor secreto foi consultado.
+>
+> **Impacto:** essa execução não verificou nem atualizou o catálogo. A última sincronização agendada confirmada foi o run [#46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório. O arquivo do workflow ainda declara o gatilho `schedule` com cron `*/5 * * * *`, mas o histórico consultado não comprova execuções a cada cinco minutos: a última execução agendada observada foi o run #46640834986, em 01/12/2026. Este PR não desativa o workflow; a atividade efetiva do agendamento permanece não verificada.
+>
+> **Para reativar a sincronização:** confira em *Settings → Secrets and variables → Actions* se `CATALOG_WRITE_TOKEN` está configurado, não expirou e possui Metadata: Read e Contents: Read/Write neste repositório. Confira também se `SOURCE_READ_TOKEN` mantém Metadata: Read e Contents: Read nos repositórios de origem. Depois execute **Actions → Synchronize Copilot agents → Run workflow** e confirme checkout, testes, descoberta, materialização dos arquivos, geração do README e conclusão do commit. Não copie valores de tokens para arquivos ou logs.
+
 Catálogo que cria, classifica e sincroniza agentes do GitHub Copilot entre projetos.
 
 ## Categorias
