@@ -2,15 +2,15 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
-> **FALHANDO — última verificação: 02/12/2026.**
-> 
-> A execução manual mais recente ([workflow run #46805143533](https://github.com/duartexz-dev/agentes.code/actions/runs/46805143533), 02/12/2026) falhou durante o checkout, antes dos testes, da descoberta dos repositórios e da geração do catálogo.
+> **FALHANDO — última verificação: 03/12/2026.**
 >
-> **Causa ainda não identificada:** o log registra `fatal: could not read Username for 'https://github.com': terminal prompts disabled` ao executar `git fetch`. A evidência não permite determinar se `CATALOG_WRITE_TOKEN` está ausente, expirado ou sem a permissão necessária; nenhum valor secreto foi consultado.
+> A execução agendada mais recente ([workflow run #46861568934](https://github.com/duartexz-dev/agentes.code/actions/runs/46861568934), 02/12/2026) falhou no passo **Check out the catalog**, antes dos testes, da descoberta dos repositórios e da geração do catálogo.
 >
-> **Impacto:** essa execução não verificou nem atualizou o catálogo. A última sincronização agendada confirmada foi o run [#46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório. O arquivo do workflow ainda declara o gatilho `schedule` com cron `*/5 * * * *`, mas o histórico consultado não comprova execuções a cada cinco minutos: a última execução agendada observada foi o run #46640834986, em 01/12/2026. Este PR não desativa o workflow; a atividade efetiva do agendamento permanece não verificada.
+> **Evidência:** o workflow forneceu `CATALOG_WRITE_TOKEN` ao `actions/checkout` (o valor aparece mascarado no log), mas o `git fetch` da branch `main` falhou em três tentativas com `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. Isso confirma que a credencial fornecida ao checkout não autenticou a leitura do repositório. O log não permite distinguir se o secret está ausente, inválido, expirado ou sem acesso; nenhum valor secreto foi consultado.
 >
-> **Para reativar a sincronização:** confira em *Settings → Secrets and variables → Actions* se `CATALOG_WRITE_TOKEN` está configurado, não expirou e possui Metadata: Read e Contents: Read/Write neste repositório. Confira também se `SOURCE_READ_TOKEN` mantém Metadata: Read e Contents: Read nos repositórios de origem. Depois execute **Actions → Synchronize Copilot agents → Run workflow** e confirme checkout, testes, descoberta, materialização dos arquivos, geração do README e conclusão do commit. Não copie valores de tokens para arquivos ou logs.
+> **Impacto:** esse run não executou testes, descoberta, coleta, materialização, geração do README nem push. A última sincronização agendada confirmada como bem-sucedida continua sendo o run [#46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório. O workflow ainda declara o cron `*/5 * * * *`, mas o histórico observado não comprova execuções a cada cinco minutos. O workflow continua configurado e não foi desativado.
+>
+> **Para corrigir e validar:** confira em *Settings → Secrets and variables → Actions* se `CATALOG_WRITE_TOKEN` está configurado, válido e possui Metadata: Read e Contents: Read/Write neste repositório. A execução que falhou não chegou à etapa de leitura das fontes; depois do checkout, confirme também se `SOURCE_READ_TOKEN` tem Metadata: Read e Contents: Read nos repositórios de origem. Em seguida, execute **Actions → Synchronize Copilot agents → Run workflow** e confirme checkout, testes, descoberta, materialização, geração do README e conclusão do commit. Não copie valores de tokens para arquivos ou logs.
 
 Catálogo que cria, classifica e sincroniza agentes do GitHub Copilot entre projetos.
 
