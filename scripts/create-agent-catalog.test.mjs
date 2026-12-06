@@ -7,6 +7,7 @@ import {
   buildCategorizedCatalog,
   classifyAgentSources,
 } from './create-agent-catalog.mjs';
+import { buildCatalog } from './generate-agent-catalog.mjs';
 
 function agent(repository, fileName, content, folder = '') {
   const suffix = folder ? folder + '/' : '';
@@ -176,4 +177,23 @@ test('source validation rejects traversal paths and repository names', () => {
       content: definition('Unsafe Agent'),
     },
   ]), /Invalid source repository name/);
+});
+
+test('populated project category uses the Portuguese heading', () => {
+  const catalog = buildCatalog([
+    {
+      category: 'Projects',
+      identity: 'javasage',
+      name: 'JavaSage',
+      description: 'A project-specific Java learning agent.',
+      sources: [{ repository: 'BuildJava.ln', path: '.github/agents/JavaSage.agent.md' }],
+      files: [{
+        path: 'agents/Projects/BuildJava.ln/JavaSage.agent.md',
+        sources: [{ repository: 'BuildJava.ln', path: '.github/agents/JavaSage.agent.md' }],
+      }],
+    },
+  ]);
+
+  assert.match(catalog, /### Específicos por projeto/);
+  assert.doesNotMatch(catalog, /### Project-specific/);
 });
