@@ -140,7 +140,7 @@ function buildCategorySection(category, entries, emptyMessage) {
   });
 
   return [
-    '### ' + (category === 'Projects' ? 'Project-specific' : category),
+    '### ' + (category === 'Projects' ? 'Específicos por projeto' : category),
     '',
     '| Agente | Função | Projeto(s) | Arquivo |',
     '| --- | --- | --- | --- |',
