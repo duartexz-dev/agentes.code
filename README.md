@@ -2,21 +2,20 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
-> **FALHANDO — última verificação: 09/12/2026.**
+> **FALHANDO — última verificação: 10/12/2026.**
 >
 > As três execuções agendadas mais recentes falharam em **Check out the catalog**:
+> - [Run #48442920065](https://github.com/duartexz-dev/agentes.code/actions/runs/48442920065), 10/12/2026 às 00:48 UTC.
+> - [Run #48276178066](https://github.com/duartexz-dev/agentes.code/actions/runs/48276178066), 09/12/2026 às 09:57 UTC.
 > - [Run #48190762220](https://github.com/duartexz-dev/agentes.code/actions/runs/48190762220), 08/12/2026 às 23:52 UTC.
-> - [Run #48063552966](https://github.com/duartexz-dev/agentes.code/actions/runs/48063552966), 08/12/2026 às 12:49 UTC.
-> - [Run #47966051496](https://github.com/duartexz-dev/agentes.code/actions/runs/47966051496), 08/12/2026 às 01:51 UTC.
 >
-> Os metadados dos três jobs confirmam que o checkout falhou antes das etapas seguintes. Os logs detalhados dos três runs mostram que o `actions/checkout` recebeu uma credencial mascarada, mas as três tentativas de `git fetch` falharam com `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. Isso confirma falha de autenticação durante o checkout; **a causa de configuração ainda não foi identificada**. Não é possível concluir se `CATALOG_WRITE_TOKEN` está ausente, inválido, expirado ou sem permissão. Nenhum valor secreto foi consultado.
+> Os metadados confirmam que o checkout falhou antes das etapas seguintes. Os logs detalhados dos três jobs mostram que o actions/checkout recebeu uma credencial mascarada, mas as tentativas de git fetch falharam com a mensagem: fatal: could not read Username for 'https://github.com': terminal prompts disabled. Isso confirma falha de autenticação durante o checkout; **a causa de configuração ainda não foi identificada**. Não é possível concluir se CATALOG_WRITE_TOKEN está ausente, inválido, expirado ou sem permissão. Nenhum valor secreto foi consultado.
 >
-> **Impacto:** os três runs não chegaram aos testes, descoberta, coleta, materialização, geração do README ou push; portanto, não atualizaram o catálogo. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório. A comparação estática atual encontra 11 agentes em Avocrypto e um em BuildJava.ln, correspondentes às 12 entradas de `agents/catalog.json` e aos 12 arquivos materializados. As 12 entradas continuam em **Projects**; **Universals=0** e **Automations=0**. O PR #4 foi mesclado e o gerador em `main` já produz **Específicos por projeto**, mas o bloco gerado deste README ainda mostra **Project-specific** porque a sincronização não conseguiu regenerá-lo.
+> **Impacto:** os três runs não chegaram aos testes, descoberta, coleta, materialização, geração do README ou push; portanto, não atualizaram o catálogo. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório. A comparação estática atual encontra 11 agentes em Avocrypto e um em BuildJava.ln, correspondentes às 12 entradas de agents/catalog.json e aos 12 arquivos materializados. As 12 entradas continuam em **Projects**; **Universals=0** e **Automations=0**. O PR #4 foi mesclado e o gerador em main já produz **Específicos por projeto**, mas o bloco gerado deste README ainda mostra **Project-specific** porque a sincronização não conseguiu regenerá-lo.
 >
-> O workflow continua configurado com `schedule: */5 * * * *` e não foi desativado. Porém, os horários observados dos três últimos runs agendados estão separados por horas; o histórico não comprova execução a cada cinco minutos.
+> O workflow continua configurado com schedule: */5 * * * * e não foi desativado. Porém, os horários observados dos três últimos runs agendados estão separados por horas; o histórico não comprova execução a cada cinco minutos.
 >
-> **Para corrigir e validar:** confira em *Settings → Secrets and variables → Actions* se `CATALOG_WRITE_TOKEN` está configurado, válido e possui Metadata: Read e Contents: Read/Write neste repositório. Depois que o checkout funcionar, confirme também se `SOURCE_READ_TOKEN` possui Metadata: Read e Contents: Read nos repositórios de origem. Execute *Actions → Synchronize Copilot agents → Run workflow* e verifique checkout, testes, descoberta, coleta, materialização, geração do README e conclusão do commit. Não copie valores de tokens para arquivos ou logs.
-
+> **Para corrigir e validar:** confira em Settings → Secrets and variables → Actions se CATALOG_WRITE_TOKEN está configurado, válido e possui Metadata: Read e Contents: Read/Write neste repositório. Depois que o checkout funcionar, confirme também se SOURCE_READ_TOKEN possui Metadata: Read e Contents: Read nos repositórios de origem. Execute Actions → Synchronize Copilot agents → Run workflow e verifique checkout, testes, descoberta, coleta, materialização, geração do README e conclusão do commit. Não copie valores de tokens para arquivos ou logs.
 Catálogo que cria, classifica e sincroniza agentes do GitHub Copilot entre projetos.
 
 ## Categorias
