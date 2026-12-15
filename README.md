@@ -2,20 +2,24 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
-> **FALHANDO — última verificação: 11/12/2026.**
+> **FALHANDO — última verificação: 15/12/2026.**
 >
-> As três execuções agendadas mais recentes falharam em **Check out the catalog**:
-> - [Run #48737200411](https://github.com/duartexz-dev/agentes.code/actions/runs/48737200411), 11/12/2026 às 07:32 UTC.
-> - [Run #48573664065](https://github.com/duartexz-dev/agentes.code/actions/runs/48573664065), 10/12/2026 às 14:55 UTC.
-> - [Run #48442920065](https://github.com/duartexz-dev/agentes.code/actions/runs/48442920065), 10/12/2026 às 00:48 UTC.
+> As três execuções agendadas mais recentes falharam durante **Discover agents from owned repositories**:
+> - [Run #49484838634](https://github.com/duartexz-dev/agentes.code/actions/runs/49484838634), 15/12/2026 às 07:05 UTC.
+> - [Run #49256066863](https://github.com/duartexz-dev/agentes.code/actions/runs/49256066863), 14/12/2026 às 09:37 UTC.
+> - [Run #49165412706](https://github.com/duartexz-dev/agentes.code/actions/runs/49165412706), 13/12/2026 às 21:20 UTC.
 >
-> Os metadados dos três runs confirmam que o checkout falhou antes das etapas seguintes. Os logs detalhados dos runs #48737200411 e #48573664065 mostram que o actions/checkout recebeu uma credencial mascarada, mas as tentativas de git fetch falharam com: `fatal: could not read Username for 'https://github.com': terminal prompts disabled`. Isso confirma falha de autenticação durante o checkout; **a causa de configuração ainda não foi identificada**. Não é possível concluir se CATALOG_WRITE_TOKEN está ausente, inválido, expirado ou sem permissão. Nenhum valor secreto foi consultado.
+> Nos três runs, o checkout do catálogo e os testes de catálogo passaram; a descoberta falhou. Os logs detalhados de cada execução mostram que a chamada `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`. Isso confirma que o GitHub rejeitou a autenticação ao listar os repositórios durante a descoberta; não identifica se o valor configurado está ausente, expirado, revogado, incorreto ou sem o escopo necessário. Nenhum valor secreto foi consultado.
 >
-> **Impacto:** os três runs não chegaram aos testes, descoberta, coleta, materialização, geração do README ou push; portanto, não atualizaram o catálogo. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório. A comparação estática atual encontra 11 agentes em Avocrypto e um em BuildJava.ln, correspondentes às 12 entradas de `agents/catalog.json` e aos 12 arquivos materializados. As 12 entradas continuam em **Projects**; **Universals=0** e **Automations=0**. O PR #4 foi mesclado e o gerador em main já produz **Específicos por projeto**, mas o bloco gerado deste README ainda mostra **Project-specific** porque a sincronização não conseguiu regenerá-lo.
+> **Impacto:** no run #49484838634, a descoberta encontrou 0 repositórios e coletou 0 definições; o snapshot foi marcado como incompleto. A criação de arquivos categorizados, a geração do README e o push foram ignorados. Os mesmos estágios falharam/foram ignorados nos runs #49256066863 e #49165412706. O catálogo anterior foi preservado e não foi sincronizado. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório.
 >
-> O workflow permanece ativo e configurado com `schedule: */5 * * * *`; não foi desativado. Porém, os horários observados dos três últimos runs estão separados por horas, e o histórico não comprova execução a cada cinco minutos.
+> A etapa **Check out the catalog** passou nos três runs recentes; a falha anteriormente documentada no checkout não se repetiu. Isso não comprova a configuração ou o escopo completo de `CATALOG_WRITE_TOKEN`, e nenhum valor secreto foi inspecionado.
 >
-> **Para corrigir e validar:** confira em Settings → Secrets and variables → Actions se `CATALOG_WRITE_TOKEN` está configurado, válido e possui Metadata: Read e Contents: Read/Write neste repositório. Depois que o checkout funcionar, confirme também se `SOURCE_READ_TOKEN` possui Metadata: Read e Contents: Read nos repositórios de origem. Execute Actions → Synchronize Copilot agents → Run workflow e verifique checkout, testes, descoberta, coleta, materialização, geração do README e conclusão do commit. Não copie valores de tokens para arquivos ou logs.
+> A comparação estática da branch padrão encontra 11 definições em Avocrypto e uma em BuildJava.ln, correspondentes às 12 entradas de `agents/catalog.json` e aos 12 arquivos materializados. Todas continuam em **Projects**; **Universals=0** e **Automations=0**. O PR #4 foi mesclado e o gerador em main já produz **Específicos por projeto**, mas o bloco gerado deste README ainda mostra **Project-specific** porque a sincronização não conseguiu regenerá-lo.
+>
+> O workflow permanece **ativo**, com `schedule: */5 * * * *` e `workflow_dispatch`; não foi desativado. Os horários observados estão separados por horas, portanto o histórico não comprova execução a cada cinco minutos.
+>
+> **Para corrigir e validar:** confira em Settings → Secrets and variables → Actions se `SOURCE_READ_TOKEN` está configurado, válido e não revogado, com Metadata: Read para listar os repositórios e Contents: Read nos repositórios de origem. Não compartilhe nem grave o valor do token. Depois, execute Actions → Synchronize Copilot agents → Run workflow e confirme checkout, testes, descoberta, coleta, materialização, geração do README e conclusão do commit.
 Catálogo que cria, classifica e sincroniza agentes do GitHub Copilot entre projetos.
 
 ## Categorias
