@@ -2,18 +2,18 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
-> **FALHANDO — última verificação: 15/12/2026.**
+> **FALHANDO — última verificação: 16/12/2026.**
 >
 > As três execuções agendadas mais recentes falharam durante **Discover agents from owned repositories**:
+> - [Run #49705653899](https://github.com/duartexz-dev/agentes.code/actions/runs/49705653899), 16/12/2026 às 02:55 UTC.
 > - [Run #49484838634](https://github.com/duartexz-dev/agentes.code/actions/runs/49484838634), 15/12/2026 às 07:05 UTC.
 > - [Run #49256066863](https://github.com/duartexz-dev/agentes.code/actions/runs/49256066863), 14/12/2026 às 09:37 UTC.
-> - [Run #49165412706](https://github.com/duartexz-dev/agentes.code/actions/runs/49165412706), 13/12/2026 às 21:20 UTC.
 >
-> Nos três runs, o checkout do catálogo e os testes de catálogo passaram; a descoberta falhou. Os logs detalhados de cada execução mostram que a chamada `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`. Isso confirma que o GitHub rejeitou a autenticação ao listar os repositórios durante a descoberta; não identifica se o valor configurado está ausente, expirado, revogado, incorreto ou sem o escopo necessário. Nenhum valor secreto foi consultado.
+> Nos três runs, **Check out the catalog** e **Run catalog tests** passaram; a descoberta falhou. Os logs dos três confirmam que `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`. Portanto, o GitHub rejeitou a autenticação ao listar os repositórios do usuário. A evidência não permite determinar se o token está ausente, expirado, revogado, incorreto ou sem a permissão necessária. Nenhum valor secreto foi consultado.
 >
-> **Impacto:** no run #49484838634, a descoberta encontrou 0 repositórios e coletou 0 definições; o snapshot foi marcado como incompleto. A criação de arquivos categorizados, a geração do README e o push foram ignorados. Os mesmos estágios falharam/foram ignorados nos runs #49256066863 e #49165412706. O catálogo anterior foi preservado e não foi sincronizado. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório.
+> **Impacto:** a descoberta não conseguiu obter a lista de repositórios e coletou zero definições. A criação dos arquivos categorizados, a geração do README e o push foram ignorados; o workflow preservou o catálogo anterior. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório.
 >
-> A etapa **Check out the catalog** passou nos três runs recentes; a falha anteriormente documentada no checkout não se repetiu. Isso não comprova a configuração ou o escopo completo de `CATALOG_WRITE_TOKEN`, e nenhum valor secreto foi inspecionado.
+> O checkout e os testes passaram nos três runs recentes, então a falha documentada anteriormente no checkout não se repetiu. Isso não comprova a configuração completa de `CATALOG_WRITE_TOKEN`; nenhum valor secreto foi inspecionado.
 >
 > A comparação estática da branch padrão encontra 11 definições em Avocrypto e uma em BuildJava.ln, correspondentes às 12 entradas de `agents/catalog.json` e aos 12 arquivos materializados. Todas continuam em **Projects**; **Universals=0** e **Automations=0**. O PR #4 foi mesclado e o gerador em main já produz **Específicos por projeto**, mas o bloco gerado deste README ainda mostra **Project-specific** porque a sincronização não conseguiu regenerá-lo.
 >
