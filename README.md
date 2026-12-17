@@ -2,24 +2,25 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
-> **FALHANDO — última verificação: 16/12/2026.**
+> **FALHANDO — última verificação: 17/12/2026.**
 >
 > As três execuções agendadas mais recentes falharam durante **Discover agents from owned repositories**:
-> - [Run #49705653899](https://github.com/duartexz-dev/agentes.code/actions/runs/49705653899), 16/12/2026 às 02:55 UTC.
-> - [Run #49484838634](https://github.com/duartexz-dev/agentes.code/actions/runs/49484838634), 15/12/2026 às 07:05 UTC.
-> - [Run #49256066863](https://github.com/duartexz-dev/agentes.code/actions/runs/49256066863), 14/12/2026 às 09:37 UTC.
+> - [Run #50014292510](https://github.com/duartexz-dev/agentes.code/actions/runs/50014292510), 17/12/2026 às 08:51 UTC.
+> - [Run #49960253971](https://github.com/duartexz-dev/agentes.code/actions/runs/49960253971), 17/12/2026 às 02:33 UTC.
+> - [Run #49918196984](https://github.com/duartexz-dev/agentes.code/actions/runs/49918196984), 16/12/2026 às 22:13 UTC.
 >
-> Nos três runs, **Check out the catalog** e **Run catalog tests** passaram; a descoberta falhou. Os logs dos três confirmam que `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`. Portanto, o GitHub rejeitou a autenticação ao listar os repositórios do usuário. A evidência não permite determinar se o token está ausente, expirado, revogado, incorreto ou sem a permissão necessária. Nenhum valor secreto foi consultado.
+> Nos três runs, **Check out the catalog** e **Run catalog tests** passaram; a descoberta falhou. Os logs confirmam que `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`; o GitHub rejeitou a autenticação ao listar os repositórios. A evidência não permite determinar se o token está ausente, expirado, revogado, incorreto ou sem a permissão necessária. Nenhum valor secreto foi consultado.
 >
-> **Impacto:** a descoberta não conseguiu obter a lista de repositórios e coletou zero definições. A criação dos arquivos categorizados, a geração do README e o push foram ignorados; o workflow preservou o catálogo anterior. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório.
+> **Impacto:** a descoberta não obteve a lista de repositórios e coletou zero definições. A materialização dos arquivos, a geração do README e o push foram ignorados; o catálogo anterior foi preservado. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório.
 >
-> O checkout e os testes passaram nos três runs recentes, então a falha documentada anteriormente no checkout não se repetiu. Isso não comprova a configuração completa de `CATALOG_WRITE_TOKEN`; nenhum valor secreto foi inspecionado.
+> O checkout e os nove testes passaram nos três runs recentes. Isso confirma que a falha atual ocorre na autenticação da descoberta, não no checkout do catálogo ou na suíte de testes.
 >
 > A comparação estática da branch padrão encontra 11 definições em Avocrypto e uma em BuildJava.ln, correspondentes às 12 entradas de `agents/catalog.json` e aos 12 arquivos materializados. Todas continuam em **Projects**; **Universals=0** e **Automations=0**. O PR #4 foi mesclado e o gerador em main já produz **Específicos por projeto**, mas o bloco gerado deste README ainda mostra **Project-specific** porque a sincronização não conseguiu regenerá-lo.
 >
 > O workflow permanece **ativo**, com `schedule: */5 * * * *` e `workflow_dispatch`; não foi desativado. Os horários observados estão separados por horas, portanto o histórico não comprova execução a cada cinco minutos.
 >
 > **Para corrigir e validar:** confira em Settings → Secrets and variables → Actions se `SOURCE_READ_TOKEN` está configurado, válido e não revogado, com Metadata: Read para listar os repositórios e Contents: Read nos repositórios de origem. Não compartilhe nem grave o valor do token. Depois, execute Actions → Synchronize Copilot agents → Run workflow e confirme checkout, testes, descoberta, coleta, materialização, geração do README e conclusão do commit.
+
 Catálogo que cria, classifica e sincroniza agentes do GitHub Copilot entre projetos.
 
 ## Categorias
