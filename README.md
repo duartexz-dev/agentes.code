@@ -2,14 +2,14 @@
 
 [![Sincronização de agentes](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml/badge.svg)](https://github.com/duartexz-dev/agentes.code/actions/workflows/sync-agents.yml)
 
-> **FALHANDO — última verificação: 18/12/2026.**
+> **FALHANDO — última verificação: 18/12/2026 (UTC: 19/12/2026).**
 >
 > As três execuções agendadas mais recentes falharam durante **Discover agents from owned repositories**:
-> - [Run #50260871357](https://github.com/duartexz-dev/agentes.code/actions/runs/50260871357), 18/12/2026 às 08:53 UTC.
-> - [Run #50211515701](https://github.com/duartexz-dev/agentes.code/actions/runs/50211515701), 18/12/2026 às 02:42 UTC.
-> - [Run #50184054274](https://github.com/duartexz-dev/agentes.code/actions/runs/50184054274), 17/12/2026 às 23:32 UTC.
+> - [Run #50433307371](https://github.com/duartexz-dev/agentes.code/actions/runs/50433307371), 19/12/2026 às 02:43 UTC.
+> - [Run #50412325936](https://github.com/duartexz-dev/agentes.code/actions/runs/50412325936), 18/12/2026 às 23:42 UTC.
+> - [Run #50378310419](https://github.com/duartexz-dev/agentes.code/actions/runs/50378310419), 18/12/2026 às 20:06 UTC.
 >
-> Nos três runs, **Check out the catalog** e **Run catalog tests** passaram; a descoberta falhou. Os logs confirmam que `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`; o GitHub rejeitou a autenticação ao listar os repositórios. A evidência não permite determinar se o token está ausente, expirado, revogado, incorreto ou sem a permissão necessária. Nenhum valor secreto foi consultado.
+> Nos três runs, **Check out the catalog** e **Run catalog tests** passaram; a descoberta falhou. Os logs das execuções anteriores confirmam que `GET /user/repos?affiliation=owner&per_page=100&page=1&sort=full_name` respondeu **HTTP 401**. Essa chamada usa `SOURCE_READ_TOKEN`; o GitHub rejeitou a autenticação ao listar os repositórios. A evidência não permite determinar se o token está ausente, expirado, revogado, incorreto ou sem a permissão necessária. Nenhum valor secreto foi consultado.
 >
 > **Impacto:** os três runs analisaram zero repositórios e coletaram zero definições. A criação/materialização dos arquivos, a geração do README e o push foram ignorados; o catálogo anterior foi preservado. A última sincronização agendada confirmada como bem-sucedida continua sendo o [run #46640834986](https://github.com/duartexz-dev/agentes.code/actions/runs/46640834986), em 01/12/2026: 11 repositórios analisados, 12 definições coletadas e nenhum erro de repositório.
 >
