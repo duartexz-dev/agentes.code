@@ -244,7 +244,7 @@
     {
       "id": "javasage",
       "name": "JavaSage",
-      "description": "Maintain BuildJava.ln by registering Java projects and reviewing source, catalogue, Markdown, and educational-comment consistency.",
+      "description": "Ajuda a desenvolver, manter, revisar e documentar projetos Java, adaptando-se à estrutura e às convenções de cada repositório.",
       "category": "manager",
       "file": "agents/manager/JavaSage.agent.md",
       "platform": "GitHub Copilot (VS Code)",
@@ -253,7 +253,8 @@
       "origin": "https://github.com/duartexz-dev/BuildJava.ln/blob/main/.github/agents/JavaSage.agent.md",
       "tags": [
         "java",
-        "project-maintenance",
+        "development",
+        "review",
         "documentation"
       ]
     },
