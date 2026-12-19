@@ -24,6 +24,21 @@
   ],
   "agents": [
     {
+      "id": "workflow-architect",
+      "name": "Workflow Architect",
+      "description": "Desenha automações e workflows confiáveis, documentando gatilhos, etapas, permissões e tratamento de falhas.",
+      "category": "automations",
+      "file": "agents/automations/workflow-architect.agent.md",
+      "platform": "GitHub Copilot for VS Code",
+      "format": "agent.md",
+      "status": "available",
+      "origin": "Original — agentes.code",
+      "tags": [
+        "automation",
+        "workflow"
+      ]
+    },
+    {
       "id": "code-reviewer",
       "name": "Code Reviewer",
       "description": "Revisa alterações de código, identifica defeitos e apresenta recomendações baseadas em evidências.",
@@ -195,21 +210,6 @@
       ]
     },
     {
-      "id": "workflow-architect",
-      "name": "Workflow Architect",
-      "description": "Desenha automações e workflows confiáveis, documentando gatilhos, etapas, permissões e tratamento de falhas.",
-      "category": "automations",
-      "file": "agents/automations/workflow-architect.agent.md",
-      "platform": "GitHub Copilot for VS Code",
-      "format": "agent.md",
-      "status": "available",
-      "origin": "Original — agentes.code",
-      "tags": [
-        "automation",
-        "workflow"
-      ]
-    },
-    {
       "id": "idea-strategist",
       "name": "Idea Strategist",
       "description": "Transforma ideias iniciais em propostas claras, avalia problemas, público, riscos e próximos experimentos.",
@@ -239,6 +239,22 @@
         "design",
         "coordination",
         "management"
+      ]
+    },
+    {
+      "id": "javasage",
+      "name": "JavaSage",
+      "description": "Maintain BuildJava.ln by registering Java projects and reviewing source, catalogue, Markdown, and educational-comment consistency.",
+      "category": "manager",
+      "file": "agents/manager/JavaSage.agent.md",
+      "platform": "GitHub Copilot (VS Code)",
+      "format": "agent.md",
+      "status": "available",
+      "origin": "https://github.com/duartexz-dev/BuildJava.ln/blob/main/.github/agents/JavaSage.agent.md",
+      "tags": [
+        "java",
+        "project-maintenance",
+        "documentation"
       ]
     },
     {
