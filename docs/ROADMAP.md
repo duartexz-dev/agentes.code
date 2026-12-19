@@ -2,37 +2,30 @@
 
 ## Fase 1 — Fundação
 
-- [x] Definir o novo objetivo do projeto.
-- [x] Criar uma branch isolada para o reinício.
-- [x] Definir categorias por função.
-- [x] Criar os arquivos iniciais de catálogo e fontes.
-- [x] Documentar a arquitetura e o fluxo de curadoria.
+- [x] Definir as categorias Code, Automations, Ideas e Manager.
+- [x] Remover a organização de agentes por projetos.
+- [x] Centralizar os metadados em `catalog/agents.json`.
+- [x] Organizar os arquivos em `agents/<categoria>/`.
+- [x] Melhorar o README e documentar como usar os agentes.
+- [x] Criar um script para copiar agentes para projetos.
 
-## Fase 2 — Primeiros agentes
+## Fase 2 — Qualidade
 
-- [ ] Revisar os agentes que já estavam no repositório.
-- [ ] Selecionar os primeiros agentes realmente reutilizáveis.
-- [ ] Registrar origem, licença, plataforma e requisitos.
-- [ ] Publicar os primeiros agentes aprovados nas categorias corretas.
-
-## Fase 3 — Qualidade do catálogo
-
-- [ ] Criar validação automática do JSON e dos caminhos.
-- [ ] Detectar IDs duplicados e metadados incompletos.
+- [ ] Validar JSON, categorias, IDs e caminhos automaticamente.
+- [ ] Criar testes para o instalador.
 - [ ] Definir um modelo de contribuição para novos agentes.
-- [ ] Adicionar instruções de instalação por plataforma.
+- [ ] Revisar origem, licença e compatibilidade dos agentes externos.
 
-## Fase 4 — Experiência de descoberta
+## Fase 3 — Instalação
 
-- [ ] Adicionar busca por nome, categoria e tags.
-- [ ] Criar filtros por plataforma e estado de revisão.
-- [ ] Avaliar uma interface web para explorar o catálogo.
+- [ ] Permitir copiar vários agentes em uma execução.
+- [ ] Mostrar uma prévia antes de sobrescrever arquivos.
+- [ ] Adicionar suporte a outros formatos e ferramentas, quando necessário.
 
-## Fase 5 — Instalação assistida
+## Fase 4 — Descoberta
 
-- [ ] Definir destinos de instalação por plataforma.
-- [ ] Criar um instalador que mostre os arquivos antes de copiá-los.
-- [ ] Permitir selecionar agentes e o projeto de destino.
-- [ ] Exigir confirmação antes de alterar arquivos do projeto.
+- [ ] Criar busca por nome, categoria e tags.
+- [ ] Adicionar filtros por plataforma e função.
+- [ ] Avaliar uma interface para explorar e copiar agentes.
 
-As fases são sequenciais por intenção, mas podem ser ajustadas conforme os testes e as necessidades do projeto.
+A prioridade é manter o fluxo simples: encontrar, entender e instalar um agente sem configuração manual desnecessária.
