@@ -1,77 +1,59 @@
 # Arquitetura do agentes.code
 
-## Objetivo
+## Estrutura
 
-Manter um catálogo curado de agentes reutilizáveis, separados por função e acompanhados de informações suficientes para avaliar sua origem, compatibilidade e uso.
-
-O repositório não deve depender da leitura automática de todos os projetos do proprietário para descobrir o que disponibilizar.
-
-## Componentes
-
-### 1. Biblioteca — `library/`
-
-Armazena os arquivos de instrução dos agentes. A pasta é definida pela função principal do agente.
-
-### 2. Catálogo — `catalog/agents.json`
-
-É o registro estruturado dos agentes publicados.
-
-Campos planejados por entrada:
-
-| Campo | Finalidade |
-| --- | --- |
-| `id` | Identificador estável |
-| `name` | Nome de exibição |
-| `description` | Função resumida |
-| `category` | Categoria principal |
-| `file` | Caminho do arquivo na biblioteca |
-| `source` | Origem e caminho original |
-| `platforms` | Plataformas compatíveis verificadas |
-| `tags` | Termos para busca e filtros |
-| `license` | Licença identificada ou `unknown` |
-| `reviewStatus` | Estado da revisão: `pending`, `approved` ou `rejected` |
-
-### 3. Fontes — `catalog/sources.json`
-
-Registra repositórios e outras fontes que podem conter agentes. Uma fonte não significa que todos os seus arquivos foram aprovados para inclusão.
-
-### 4. Validação — `scripts/`
-
-Em uma próxima etapa, scripts verificarão:
-- JSON válido;
-- campos obrigatórios;
-- categorias permitidas;
-- existência dos arquivos indicados;
-- identificadores duplicados;
-- estado de revisão e dados de origem.
-
-## Fluxo de publicação
+O projeto possui quatro categorias funcionais e um único índice JSON.
 
 ```text
-Fonte externa
-    ↓
-Inspeção do agente e da licença
-    ↓
-Revisão de compatibilidade e permissões
-    ↓
-Cópia para library/<categoria>/
-    ↓
-Registro em catalog/agents.json
-    ↓
-Validação
-    ↓
-Agente disponível para consulta
+agents/
+├── code/
+├── automations/
+├── ideas/
+└── manager/
+
+catalog/
+└── agents.json
+
+scripts/
+└── copy-agent.mjs
 ```
 
-## Decisões importantes
+Não existem pastas separadas por projeto de origem. Cada agente fica na categoria correspondente à sua função.
 
-- Começar com curadoria manual; automação só depois de estabilizar o formato.
-- Não executar instruções de agentes durante a importação.
-- Não presumir que um arquivo funciona em todas as plataformas.
-- Preservar a atribuição à fonte original.
-- Não publicar como aprovado um agente cuja origem, licença ou comportamento não foram verificados.
-- Manter a biblioteca independente dos projetos pessoais do mantenedor.
+## Catálogo central
 
-## Fora do escopo inicial
+`catalog/agents.json` é a única fonte de metadados dos agentes. Cada entrada possui:
 
-O primeiro MVP não terá instalador automático, interface web, execução de agentes nem sincronização agendada de repositórios. Essas funções dependem de um catálogo validado e de requisitos bem definidos.
+- `id`: identificador único usado pelo instalador;
+- `name` e `description`: nome e finalidade;
+- `category`: `code`, `automations`, `ideas` ou `manager`;
+- `file`: caminho do arquivo de instruções;
+- `platform` e `format`: compatibilidade declarada;
+- `status`: disponibilidade no catálogo;
+- `origin`: origem do agente;
+- `tags`: termos de busca e organização.
+
+O JSON é o índice. O prompt completo fica no arquivo correspondente, permitindo leitura e cópia individual.
+
+## Cópia para um projeto
+
+O script `scripts/copy-agent.mjs` localiza o agente pelo ID, consulta seu caminho no JSON e copia o arquivo para:
+
+```text
+<projeto>/.github/agents/<nome>.agent.md
+```
+
+O instalador não tem dependências externas e não executa instruções. Ele exige que o projeto de destino já exista e não sobrescreve arquivos sem a opção `--force`.
+
+## Regras
+
+1. Cada agente deve ter uma categoria principal.
+2. Não crie subpastas por projeto de origem.
+3. Preserve a atribuição e a origem no catálogo.
+4. Não declare compatibilidade sem verificar o formato.
+5. Só liste como disponível um agente cujo arquivo exista.
+6. Ao importar agentes externos, revise instruções, ferramentas, permissões e licença.
+
+## Compatibilidade inicial
+
+Os arquivos atuais seguem o formato `.agent.md` para GitHub Copilot no VS Code. Outros ambientes poderão ser adicionados com formatos e instruções de instalação próprios.
