@@ -16,9 +16,8 @@ Usage:
   node scripts/copy-agent.mjs <agent-id> [project-path] [--force]
 
 Examples:
-  node scripts/copy-agent.mjs code-reviewer ../my-project
-  node scripts/copy-agent.mjs idea-strategist .
-  node scripts/copy-agent.mjs workflow-architect ../my-project --force
+  node scripts/copy-agent.mjs <agent-id> ../my-project
+  node scripts/copy-agent.mjs <agent-id> . --force
 
 The agent is copied to <project-path>/.github/agents/.
 `);
@@ -64,6 +63,10 @@ async function main() {
   const agents = await loadCatalog();
 
   if (positional[0] === "--list") {
+    if (agents.length === 0) {
+      console.log("No agents are currently registered in catalog/agents.json.");
+      return;
+    }
     for (const agent of agents) {
       console.log(`${agent.id.padEnd(28)} ${agent.category.padEnd(12)} ${agent.name}`);
     }
