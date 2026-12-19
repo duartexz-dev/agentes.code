@@ -3,29 +3,29 @@
 ## Fase 1 — Fundação
 
 - [x] Definir as categorias Code, Automations, Ideas e Manager.
-- [x] Remover a organização de agentes por projetos.
+- [x] Remover os agentes e as estruturas antigas por projeto.
 - [x] Centralizar os metadados em `catalog/agents.json`.
-- [x] Organizar os arquivos em `agents/<categoria>/`.
-- [x] Melhorar o README e documentar como usar os agentes.
-- [x] Criar um script para copiar agentes para projetos.
+- [x] Criar o copiador para instalar agentes em `.github/agents/`.
+- [x] Documentar como adicionar, encontrar e copiar agentes.
 
-## Fase 2 — Qualidade
+## Fase 2 — Primeiros agentes
 
-- [ ] Validar JSON, categorias, IDs e caminhos automaticamente.
-- [ ] Criar testes para o instalador.
-- [ ] Definir um modelo de contribuição para novos agentes.
-- [ ] Revisar origem, licença e compatibilidade dos agentes externos.
+- [ ] Definir critérios de qualidade e compatibilidade.
+- [ ] Adicionar novos agentes a partir de fontes revisadas.
+- [ ] Registrar cada agente no JSON e na categoria correta.
+- [ ] Testar cada agente em um projeto separado antes de marcá-lo como disponível.
 
-## Fase 3 — Instalação
+## Fase 3 — Qualidade e manutenção
 
-- [ ] Permitir copiar vários agentes em uma execução.
-- [ ] Mostrar uma prévia antes de sobrescrever arquivos.
-- [ ] Adicionar suporte a outros formatos e ferramentas, quando necessário.
+- [ ] Validar JSON, IDs, categorias e caminhos automaticamente.
+- [ ] Criar testes para o script de cópia.
+- [ ] Permitir copiar mais de um agente de uma vez.
+- [ ] Definir um modelo de contribuição.
 
 ## Fase 4 — Descoberta
 
 - [ ] Criar busca por nome, categoria e tags.
-- [ ] Adicionar filtros por plataforma e função.
-- [ ] Avaliar uma interface para explorar e copiar agentes.
+- [ ] Adicionar filtros por plataforma e formato.
+- [ ] Avaliar uma interface visual para explorar e copiar agentes.
 
-A prioridade é manter o fluxo simples: encontrar, entender e instalar um agente sem configuração manual desnecessária.
+A prioridade é manter a biblioteca simples, confiável e fácil de usar.
