@@ -69,7 +69,7 @@ git clone https://github.com/duartexz-dev/agentes.code.git
 cd agentes.code
 ```
 
-Liste os agentes disponíveis:
+Liste os agentes registrados:
 
 ```bash
 node scripts/copy-agent.mjs --list
@@ -104,8 +104,10 @@ agentes.code/
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── ROADMAP.md
-└── scripts/
-    └── copy-agent.mjs
+├── scripts/
+│   └── copy-agent.mjs
+└── tests/
+    └── agent-catalog.test.mjs
 ```
 
 ## Validar o catálogo
@@ -126,7 +128,8 @@ O GitHub Actions executa as mesmas verificações em pull requests e pushes na `
 3. Defina no frontmatter o nome, a descrição, a plataforma e as ferramentas necessárias.
 4. Adicione os metadados do agente em `catalog/agents.json`, com um ID único e o caminho correto.
 5. Teste a cópia para um projeto de exemplo.
-6. Atualize a documentação, se necessário.
+6. Execute `node --test tests/agent-catalog.test.mjs`.
+7. Mude o estado para `available` somente depois de concluir a revisão e as validações específicas do agente.
 
 Não classifique um agente como universal apenas por seu nome. Revise suas instruções, dependências, permissões, compatibilidade e licença antes de publicá-lo.
 
