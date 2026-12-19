@@ -1,105 +1,81 @@
 # agentes.code
 
-**Agentes de IA prontos para serem usados em outros projetos.**
+**Uma biblioteca de agentes de IA para reutilizar em diferentes projetos.**
 
-Encontre um agente, entenda sua função e copie-o para o seu projeto. Os arquivos ficam organizados por finalidade, e um único catálogo JSON mantém os metadados de todos eles.
+O `agentes.code` reúne agentes independentes do projeto onde foram criados. A ideia é simples: encontrar um agente, entender o que ele faz e copiá-lo para o projeto em que será utilizado.
 
-> **Os agentes não são separados por projeto de origem.** A organização é sempre por função.
+Os agentes ficam em arquivos próprios dentro de `agents/`. Um único JSON mantém o índice e os metadados.
 
 ## Categorias
 
-| Categoria | Conteúdo |
+| Pasta | Conteúdo |
 | --- | --- |
-| [Code](agents/code/) | Desenvolvimento, implementação, revisão e qualidade de código. |
-| [Automations](agents/automations/) | Automações, workflows e integrações. |
-| [Ideas](agents/ideas/) | Ideação, exploração e avaliação de propostas. |
-| [Manager](agents/manager/) | Planejamento, coordenação e gerenciamento de tarefas. |
+| [`code/`](agents/code/) | Desenvolvimento, programação, revisão e qualidade de código. |
+| [`automations/`](agents/automations/) | Automações, workflows e integrações. |
+| [`ideas/`](agents/ideas/) | Ideias, pesquisa, planejamento e criação de propostas. |
+| [`manager/`](agents/manager/) | Coordenação, organização e gerenciamento de tarefas. |
 
-## Catálogo de agentes
+## Catálogo
 
-O arquivo **[`catalog/agents.json`](catalog/agents.json)** é o índice central. Ele registra o nome, a descrição, a categoria, o caminho do arquivo, a plataforma, a origem e as tags de cada agente.
+O catálogo oficial é [`catalog/agents.json`](catalog/agents.json).
 
-### Code
+Ele contém:
+- as categorias disponíveis;
+- o identificador único de cada agente;
+- nome e descrição;
+- categoria e caminho do arquivo;
+- plataforma e formato compatíveis;
+- origem e tags.
 
-| Agente | Descrição | Arquivo |
-| --- | --- | --- |
-| **Code Reviewer** | Revisa alterações de código, identifica defeitos e apresenta recomendações baseadas em evidências. | [Abrir](agents/code/code-reviewer.agent.md) |
-| **Design QA/Repair** | Investiga e corrige bugs confirmados de funcionamento, responsividade, acessibilidade e integração sem redesenhar o produto. | [Abrir](agents/code/design-qa-repair.agent.md) |
-| **Design Security Auditor** | Audita riscos de segurança e privacidade com análise independente somente leitura, evidências, severidade e limitações explícitas. | [Abrir](agents/code/design-security-auditor.agent.md) |
-| **Editorial Designer** | Estrutura experiências orientadas a conteúdo com direção tipográfica, grid, ritmo de leitura e hierarquia editorial. | [Abrir](agents/code/editorial-designer.agent.md) |
-| **Glassmorphism Designer** | Cria interfaces em camadas com transparência e desfoque, preservando contraste, legibilidade e alternativas acessíveis. | [Abrir](agents/code/glassmorphism-designer.agent.md) |
-| **Maximalism Designer** | Cria interfaces expressivas com composição, cor e tipografia de personalidade, sem sacrificar legibilidade ou usabilidade. | [Abrir](agents/code/maximalism-designer.agent.md) |
-| **Minimalism Designer** | Implementa interfaces minimalistas com hierarquia clara, tipografia consistente, espaços intencionais e navegação simples. | [Abrir](agents/code/minimalism-designer.agent.md) |
-| **Motion Designer** | Implementa microinterações, feedback, estados e transições de interface funcionais, responsivos e acessíveis. | [Abrir](agents/code/motion-designer.agent.md) |
-| **Motion Graphics Designer** | Cria movimento gráfico e narrativas animadas com tipografia, ilustração e transições de cena, distintos das microinterações de interface. | [Abrir](agents/code/motion-graphics-designer.agent.md) |
-| **Neobrutalism Designer** | Cria interfaces neo-brutalistas com geometria, bordas, contraste e personalidade sem comprometer acessibilidade ou usabilidade. | [Abrir](agents/code/neobrutalism-designer.agent.md) |
-| **Neumorphism Designer** | Projeta superfícies e controles táteis com profundidade suave, limites reconhecíveis, contraste e acessibilidade. | [Abrir](agents/code/neumorphism-designer.agent.md) |
+**Estado atual:** o catálogo está vazio intencionalmente. Nenhum agente foi incluído nesta nova versão. As quatro categorias e o mecanismo de cópia estão preparados para receber agentes novos.
 
-### Automations
+## Como um agente será utilizado
 
-| Agente | Descrição | Arquivo |
-| --- | --- | --- |
-| **Workflow Architect** | Desenha automações e workflows confiáveis, documentando gatilhos, etapas, permissões e tratamento de falhas. | [Abrir](agents/automations/workflow-architect.agent.md) |
+Os agentes da primeira versão seguem o formato `.agent.md` do **GitHub Copilot no VS Code**. Para usar um agente, seu arquivo precisa estar no projeto de destino em:
 
-### Ideas
+```text
+meu-projeto/
+└── .github/
+    └── agents/
+        └── nome-do-agente.agent.md
+```
 
-| Agente | Descrição | Arquivo |
-| --- | --- | --- |
-| **Idea Strategist** | Transforma ideias iniciais em propostas claras, avalia problemas, público, riscos e próximos experimentos. | [Abrir](agents/ideas/idea-strategist.agent.md) |
+### Opção 1 — Copiar manualmente
 
-### Manager
+Quando houver agentes no catálogo:
 
-| Agente | Descrição | Arquivo |
-| --- | --- | --- |
-| **Designer Orchestrator** | Coordena a descoberta do produto, identidade visual e especialistas de design. | [Abrir](agents/manager/design-orchestrator.agent.md) |
-| **JavaSage** | Mantém o BuildJava.ln, registra exercícios Java e revisa catálogo e documentação. | [Abrir](agents/manager/JavaSage.agent.md) |
-| **Project Manager** | Organiza objetivos, divide tarefas, acompanha decisões e coordena o trabalho. | [Abrir](agents/manager/project-manager.agent.md) |
+1. Abra o arquivo do agente dentro de uma das pastas em `agents/`.
+2. Copie o conteúdo do arquivo.
+3. No projeto de destino, crie `.github/agents/`, caso ainda não exista.
+4. Crie um arquivo com o mesmo nome e cole o conteúdo.
+5. Abra o GitHub Copilot Chat e selecione o agente, quando disponível na interface do VS Code.
 
-## Como usar um agente
+### Opção 2 — Usar o copiador
 
-Os agentes atuais seguem o formato `.agent.md` do **GitHub Copilot no VS Code**. Para usar um deles, o arquivo precisa estar dentro da pasta `.github/agents/` do projeto de destino.
+O script `scripts/copy-agent.mjs` foi preparado para copiar um agente pelo identificador do JSON.
 
-### Opção 1 — Copiar pelo GitHub
-
-1. Abra o agente na tabela acima.
-2. Clique em **Raw** no GitHub.
-3. Copie o conteúdo com `Ctrl + A` e `Ctrl + C`.
-4. No projeto de destino, crie `.github/agents/`, caso ainda não exista.
-5. Crie um arquivo com o mesmo nome e cole o conteúdo.
-
-### Opção 2 — Copiar com um comando
-
-O repositório inclui um instalador simples. Ele copia o arquivo escolhido para o projeto indicado, sem executar o agente.
-
-**1. Clone o repositório:**
+Clone o repositório:
 
 ```bash
 git clone -b restart/agent-hub https://github.com/duartexz-dev/agentes.code.git
 cd agentes.code
 ```
 
-**2. Liste os agentes:**
+Liste os agentes disponíveis:
 
 ```bash
 node scripts/copy-agent.mjs --list
 ```
 
-**3. Copie um agente para outro projeto:**
+Depois que um agente for cadastrado, copie-o usando o ID exibido na listagem:
 
 ```bash
-node scripts/copy-agent.mjs code-reviewer ../meu-projeto
+node scripts/copy-agent.mjs <agent-id> ../meu-projeto
 ```
 
-O resultado será:
+O script cria `.github/agents/` no destino, não executa as instruções do agente e não sobrescreve arquivos existentes sem a opção `--force`.
 
-```text
-meu-projeto/
-└── .github/
-    └── agents/
-        └── code-reviewer.agent.md
-```
-
-Requisitos: **Node.js 18 ou superior**. O caminho do projeto pode ser relativo ou absoluto. O script cria a pasta de destino e não sobrescreve arquivos existentes, a menos que você adicione `--force`.
+**Requisitos:** Node.js 18 ou superior e uma pasta de projeto de destino que já exista.
 
 ## Estrutura do repositório
 
@@ -119,26 +95,29 @@ agentes.code/
     └── copy-agent.mjs
 ```
 
-## Adicionar um agente
+## Como adicionar um agente
 
-1. Crie um arquivo `.agent.md` na categoria correspondente.
-2. Inclua nome e descrição no frontmatter.
-3. Registre o agente em `catalog/agents.json`, usando um `id` único.
-4. Informe plataforma, formato, origem e tags.
+1. Escolha uma das quatro categorias.
+2. Crie um arquivo `.agent.md` dentro da pasta correspondente.
+3. Defina no frontmatter o nome, a descrição, a plataforma e as ferramentas necessárias.
+4. Adicione os metadados do agente em `catalog/agents.json`, com um ID único e o caminho correto.
 5. Teste a cópia para um projeto de exemplo.
-6. Inclua o agente nesta lista.
+6. Atualize a documentação, se necessário.
 
-## Compatibilidade e segurança
+Não classifique um agente como universal apenas por seu nome. Revise suas instruções, dependências, permissões, compatibilidade e licença antes de publicá-lo.
 
-- A coleção atual é voltada ao GitHub Copilot no VS Code.
-- Um arquivo de agente contém instruções; não é uma extensão universal.
-- Leia as ferramentas e permissões declaradas antes de utilizar um agente.
-- Não execute comandos sugeridos por agentes sem entender o que fazem.
-- O instalador apenas copia arquivos. Ele não executa instruções, instala dependências ou altera configurações do projeto.
+## Princípios
 
-## Próximas etapas
+- Agentes são organizados por função, nunca por projeto de origem.
+- O arquivo do agente contém as instruções completas; o JSON contém apenas os metadados.
+- Um agente deve poder ser copiado sem depender do repositório onde foi criado.
+- O copiador apenas transfere arquivos: não executa código nem as instruções do agente.
+- A compatibilidade deve ser declarada com honestidade. Formatos de outras plataformas exigirão suporte próprio.
 
-Consulte [`docs/ROADMAP.md`](docs/ROADMAP.md).
+## Documentação
+
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ---
 
