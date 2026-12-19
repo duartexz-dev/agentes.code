@@ -2,37 +2,30 @@
 
 ## Fase 1 — Fundação
 
-- [x] Definir o novo objetivo do projeto.
-- [x] Criar uma branch isolada para o reinício.
-- [x] Definir categorias por função.
-- [x] Criar os arquivos iniciais de catálogo e fontes.
-- [x] Documentar a arquitetura e o fluxo de curadoria.
+- [x] Definir as categorias Code, Automations, Ideas e Manager.
+- [x] Remover os agentes e as estruturas antigas por projeto.
+- [x] Centralizar os metadados em `catalog/agents.json`.
+- [x] Criar o copiador para instalar agentes em `.github/agents/`.
+- [x] Documentar como adicionar, encontrar e copiar agentes.
 
 ## Fase 2 — Primeiros agentes
 
-- [ ] Revisar os agentes que já estavam no repositório.
-- [ ] Selecionar os primeiros agentes realmente reutilizáveis.
-- [ ] Registrar origem, licença, plataforma e requisitos.
-- [ ] Publicar os primeiros agentes aprovados nas categorias corretas.
+- [ ] Definir critérios de qualidade e compatibilidade.
+- [ ] Adicionar novos agentes a partir de fontes revisadas.
+- [ ] Registrar cada agente no JSON e na categoria correta.
+- [ ] Testar cada agente em um projeto separado antes de marcá-lo como disponível.
 
-## Fase 3 — Qualidade do catálogo
+## Fase 3 — Qualidade e manutenção
 
-- [ ] Criar validação automática do JSON e dos caminhos.
-- [ ] Detectar IDs duplicados e metadados incompletos.
-- [ ] Definir um modelo de contribuição para novos agentes.
-- [ ] Adicionar instruções de instalação por plataforma.
+- [ ] Validar JSON, IDs, categorias e caminhos automaticamente.
+- [ ] Criar testes para o script de cópia.
+- [ ] Permitir copiar mais de um agente de uma vez.
+- [ ] Definir um modelo de contribuição.
 
-## Fase 4 — Experiência de descoberta
+## Fase 4 — Descoberta
 
-- [ ] Adicionar busca por nome, categoria e tags.
-- [ ] Criar filtros por plataforma e estado de revisão.
-- [ ] Avaliar uma interface web para explorar o catálogo.
+- [ ] Criar busca por nome, categoria e tags.
+- [ ] Adicionar filtros por plataforma e formato.
+- [ ] Avaliar uma interface visual para explorar e copiar agentes.
 
-## Fase 5 — Instalação assistida
-
-- [ ] Definir destinos de instalação por plataforma.
-- [ ] Criar um instalador que mostre os arquivos antes de copiá-los.
-- [ ] Permitir selecionar agentes e o projeto de destino.
-- [ ] Exigir confirmação antes de alterar arquivos do projeto.
-
-As fases são sequenciais por intenção, mas podem ser ajustadas conforme os testes e as necessidades do projeto.
+A prioridade é manter a biblioteca simples, confiável e fácil de usar.

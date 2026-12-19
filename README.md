@@ -1,77 +1,124 @@
 # agentes.code
 
-**Uma biblioteca organizada de agentes de IA para descobrir, avaliar e reutilizar em diferentes projetos.**
+**Uma biblioteca de agentes de IA para reutilizar em diferentes projetos.**
 
-O objetivo do `agentes.code` é reunir agentes úteis encontrados em repositórios e fontes confiáveis, organizá-los por função e facilitar seu uso em outros projetos.
+O `agentes.code` reúne agentes independentes do projeto onde foram criados. A ideia é simples: encontrar um agente, entender o que ele faz e copiá-lo para o projeto em que será utilizado.
 
-> **Nova direção:** este repositório deixa de ser principalmente um coletor dos agentes presentes nos projetos do proprietário. Ele passa a ser um catálogo curado de agentes reutilizáveis.
+Os agentes ficam em arquivos próprios dentro de `agents/`. Um único JSON mantém o índice e os metadados.
 
-## O que você encontra aqui
+## Categorias
 
-- **Design:** UI/UX, identidade visual, revisão de interfaces e acessibilidade.
-- **Automações:** tarefas repetitivas, workflows e integrações.
-- **Desenvolvimento:** programação, arquitetura e revisão de código.
-- **Documentação:** README, documentação técnica e organização.
-- **Pesquisa:** investigação, comparação e análise.
-- **Produtividade:** planejamento e organização de tarefas.
-- **Segurança:** análise de riscos e boas práticas.
+| Pasta | Conteúdo |
+| --- | --- |
+| [`code/`](agents/code/) | Desenvolvimento, programação, revisão e qualidade de código. |
+| [`automations/`](agents/automations/) | Automações, workflows e integrações. |
+| [`ideas/`](agents/ideas/) | Ideias, pesquisa, planejamento e criação de propostas. |
+| [`manager/`](agents/manager/) | Coordenação, organização e gerenciamento de tarefas. |
 
-As categorias podem crescer conforme novos agentes forem avaliados.
+## Catálogo
 
-## Como funciona
+O catálogo oficial é [`catalog/agents.json`](catalog/agents.json).
 
-1. Encontramos um agente em um repositório ou fonte.
-2. Conferimos a origem, a licença, as instruções e os requisitos.
-3. Registramos seus metadados no catálogo.
-4. Organizamos o arquivo na categoria correspondente.
-5. A pessoa escolhe o agente e o adapta ao próprio projeto.
+Ele contém:
+- as categorias disponíveis;
+- o identificador único de cada agente;
+- nome e descrição;
+- categoria e caminho do arquivo;
+- plataforma e formato compatíveis;
+- origem e tags.
 
-A primeira etapa prioriza agentes do **GitHub Copilot** no formato `.agent.md`. A estrutura registra a plataforma de cada agente para que outros formatos possam ser adicionados sem misturar instruções incompatíveis.
+**Estado atual:** o catálogo está vazio intencionalmente. Nenhum agente foi incluído nesta nova versão. As quatro categorias e o mecanismo de cópia estão preparados para receber agentes novos.
+
+## Como um agente será utilizado
+
+Os agentes da primeira versão seguem o formato `.agent.md` do **GitHub Copilot no VS Code**. Para usar um agente, seu arquivo precisa estar no projeto de destino em:
+
+```text
+meu-projeto/
+└── .github/
+    └── agents/
+        └── nome-do-agente.agent.md
+```
+
+### Opção 1 — Copiar manualmente
+
+Quando houver agentes no catálogo:
+
+1. Abra o arquivo do agente dentro de uma das pastas em `agents/`.
+2. Copie o conteúdo do arquivo.
+3. No projeto de destino, crie `.github/agents/`, caso ainda não exista.
+4. Crie um arquivo com o mesmo nome e cole o conteúdo.
+5. Abra o GitHub Copilot Chat e selecione o agente, quando disponível na interface do VS Code.
+
+### Opção 2 — Usar o copiador
+
+O script `scripts/copy-agent.mjs` foi preparado para copiar um agente pelo identificador do JSON.
+
+Clone o repositório:
+
+```bash
+git clone -b restart/agent-hub https://github.com/duartexz-dev/agentes.code.git
+cd agentes.code
+```
+
+Liste os agentes disponíveis:
+
+```bash
+node scripts/copy-agent.mjs --list
+```
+
+Depois que um agente for cadastrado, copie-o usando o ID exibido na listagem:
+
+```bash
+node scripts/copy-agent.mjs <agent-id> ../meu-projeto
+```
+
+O script cria `.github/agents/` no destino, não executa as instruções do agente e não sobrescreve arquivos existentes sem a opção `--force`.
+
+**Requisitos:** Node.js 18 ou superior e uma pasta de projeto de destino que já exista.
 
 ## Estrutura do repositório
 
 ```text
 agentes.code/
+├── agents/
+│   ├── code/
+│   ├── automations/
+│   ├── ideas/
+│   └── manager/
 ├── catalog/
-│   ├── agents.json       # Registro dos agentes disponíveis
-│   └── sources.json      # Repositórios e fontes consultadas
-├── library/
-│   ├── design/
-│   ├── automation/
-│   ├── development/
-│   ├── documentation/
-│   ├── research/
-│   ├── productivity/
-│   └── security/
+│   └── agents.json
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── ROADMAP.md
-└── scripts/              # Validação e manutenção do catálogo
+└── scripts/
+    └── copy-agent.mjs
 ```
 
-Consulte [a arquitetura](docs/ARCHITECTURE.md), [a organização da biblioteca](library/README.md) e [o roadmap](docs/ROADMAP.md).
+## Como adicionar um agente
 
-## Como utilizar um agente
+1. Escolha uma das quatro categorias.
+2. Crie um arquivo `.agent.md` dentro da pasta correspondente.
+3. Defina no frontmatter o nome, a descrição, a plataforma e as ferramentas necessárias.
+4. Adicione os metadados do agente em `catalog/agents.json`, com um ID único e o caminho correto.
+5. Teste a cópia para um projeto de exemplo.
+6. Atualize a documentação, se necessário.
 
-Para um agente compatível com GitHub Copilot:
+Não classifique um agente como universal apenas por seu nome. Revise suas instruções, dependências, permissões, compatibilidade e licença antes de publicá-lo.
 
-1. Abra a definição do agente na biblioteca.
-2. Leia as instruções e confira a origem e a licença.
-3. Copie o arquivo para `.github/agents/` no seu projeto.
-4. Revise as instruções e ajuste o contexto antes de utilizá-lo.
+## Princípios
 
-**Importante:** um arquivo de agente contém instruções. Leia-o antes de usar, especialmente quando houver comandos, acesso a arquivos, ferramentas externas ou alterações no projeto.
+- Agentes são organizados por função, nunca por projeto de origem.
+- O arquivo do agente contém as instruções completas; o JSON contém apenas os metadados.
+- Um agente deve poder ser copiado sem depender do repositório onde foi criado.
+- O copiador apenas transfere arquivos: não executa código nem as instruções do agente.
+- A compatibilidade deve ser declarada com honestidade. Formatos de outras plataformas exigirão suporte próprio.
 
-## Estado atual
+## Documentação
 
-<sub>Reinício em andamento — fase 1: estrutura e regras do catálogo.</sub>
-
-O catálogo novo começa vazio de propósito. Os agentes antigos serão avaliados e migrados por função; eles não serão considerados reutilizáveis automaticamente só porque já estavam neste repositório.
-
-## Histórico da versão anterior
-
-A estrutura antiga de sincronização e os arquivos em `agents/Projects/` foram preservados temporariamente nesta branch para consulta durante a migração. Eles não são a fonte oficial do novo catálogo.
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
 
 ---
 
-Projeto mantido por [@duartexz-dev](https://github.com/duartexz-dev).
+Mantido por [@duartexz-dev](https://github.com/duartexz-dev).

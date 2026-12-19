@@ -2,76 +2,60 @@
 
 ## Objetivo
 
-Manter um catálogo curado de agentes reutilizáveis, separados por função e acompanhados de informações suficientes para avaliar sua origem, compatibilidade e uso.
+Manter uma biblioteca de agentes de IA independentes do projeto onde foram criados. A pessoa deve conseguir encontrar um arquivo, compreender sua finalidade e copiá-lo para outro projeto.
 
-O repositório não deve depender da leitura automática de todos os projetos do proprietário para descobrir o que disponibilizar.
-
-## Componentes
-
-### 1. Biblioteca — `library/`
-
-Armazena os arquivos de instrução dos agentes. A pasta é definida pela função principal do agente.
-
-### 2. Catálogo — `catalog/agents.json`
-
-É o registro estruturado dos agentes publicados.
-
-Campos planejados por entrada:
-
-| Campo | Finalidade |
-| --- | --- |
-| `id` | Identificador estável |
-| `name` | Nome de exibição |
-| `description` | Função resumida |
-| `category` | Categoria principal |
-| `file` | Caminho do arquivo na biblioteca |
-| `source` | Origem e caminho original |
-| `platforms` | Plataformas compatíveis verificadas |
-| `tags` | Termos para busca e filtros |
-| `license` | Licença identificada ou `unknown` |
-| `reviewStatus` | Estado da revisão: `pending`, `approved` ou `rejected` |
-
-### 3. Fontes — `catalog/sources.json`
-
-Registra repositórios e outras fontes que podem conter agentes. Uma fonte não significa que todos os seus arquivos foram aprovados para inclusão.
-
-### 4. Validação — `scripts/`
-
-Em uma próxima etapa, scripts verificarão:
-- JSON válido;
-- campos obrigatórios;
-- categorias permitidas;
-- existência dos arquivos indicados;
-- identificadores duplicados;
-- estado de revisão e dados de origem.
-
-## Fluxo de publicação
+## Estrutura
 
 ```text
-Fonte externa
-    ↓
-Inspeção do agente e da licença
-    ↓
-Revisão de compatibilidade e permissões
-    ↓
-Cópia para library/<categoria>/
-    ↓
-Registro em catalog/agents.json
-    ↓
-Validação
-    ↓
-Agente disponível para consulta
+agents/
+├── code/
+├── automations/
+├── ideas/
+└── manager/
+
+catalog/
+└── agents.json
+
+scripts/
+└── copy-agent.mjs
 ```
 
-## Decisões importantes
+Não existem pastas por projeto de origem. Os quatro diretórios são as únicas categorias funcionais.
 
-- Começar com curadoria manual; automação só depois de estabilizar o formato.
-- Não executar instruções de agentes durante a importação.
-- Não presumir que um arquivo funciona em todas as plataformas.
-- Preservar a atribuição à fonte original.
-- Não publicar como aprovado um agente cuja origem, licença ou comportamento não foram verificados.
-- Manter a biblioteca independente dos projetos pessoais do mantenedor.
+## Catálogo JSON
 
-## Fora do escopo inicial
+`catalog/agents.json` é a única fonte de metadados. Contém uma lista de categorias e uma lista de agentes. Cada entrada futura em `agents` deve incluir:
 
-O primeiro MVP não terá instalador automático, interface web, execução de agentes nem sincronização agendada de repositórios. Essas funções dependem de um catálogo validado e de requisitos bem definidos.
+- `id`: identificador único usado no comando de cópia;
+- `name` e `description`: nome e finalidade;
+- `category`: `code`, `automations`, `ideas` ou `manager`;
+- `file`: caminho relativo ao arquivo `.agent.md`;
+- `platform` e `format`: compatibilidade e formato;
+- `status`: disponibilidade;
+- `origin`: procedência do agente;
+- `tags`: termos para organização e busca.
+
+O JSON não armazena o texto completo dos agentes. Cada agente fica em seu próprio arquivo.
+
+## Cópia para um projeto
+
+`scripts/copy-agent.mjs` localiza o agente pelo ID no JSON e copia o arquivo para:
+
+```text
+<projeto>/.github/agents/<nome>.agent.md
+```
+
+O script não executa o conteúdo copiado. Exige que o diretório de destino exista e não sobrescreve arquivos sem a opção `--force`.
+
+## Regras de publicação
+
+1. Um agente deve ter uma única categoria principal.
+2. Não crie pastas vinculadas ao projeto de origem.
+3. Preserve a atribuição e a procedência no JSON.
+4. Verifique formato e compatibilidade antes de publicar.
+5. O agente listado como disponível deve ter um arquivo existente.
+6. Revise instruções, permissões, dependências e licença antes de aceitar agentes externos.
+
+## Estado inicial
+
+O catálogo começa vazio intencionalmente. As quatro categorias e o mecanismo de cópia são a fundação para a inclusão posterior de novos agentes.

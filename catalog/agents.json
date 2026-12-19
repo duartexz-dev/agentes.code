@@ -1,4 +1,26 @@
 {
   "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "code",
+      "name": "Code",
+      "description": "Desenvolvimento, implementação e revisão de código."
+    },
+    {
+      "id": "automations",
+      "name": "Automations",
+      "description": "Automações, workflows e integrações."
+    },
+    {
+      "id": "ideas",
+      "name": "Ideas",
+      "description": "Ideação, pesquisa e desenvolvimento de propostas."
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "description": "Coordenação, planejamento e gestão."
+    }
+  ],
   "agents": []
 }
