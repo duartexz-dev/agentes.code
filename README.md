@@ -51,8 +51,9 @@ O arquivo **[`catalog/agents.json`](catalog/agents.json)** é o índice central.
 
 | Agente | Descrição | Arquivo |
 | --- | --- | --- |
-| **Designer Orchestrator** | Conduz a descoberta do produto, aprova a identidade visual e coordena especialistas, QA e auditoria de segurança. | [Abrir](agents/manager/design-orchestrator.agent.md) |
-| **Project Manager** | Organiza objetivos, divide tarefas, acompanha decisões e coordena o trabalho sem alegar ações não realizadas. | [Abrir](agents/manager/project-manager.agent.md) |
+| **Designer Orchestrator** | Coordena a descoberta do produto, identidade visual e especialistas de design. | [Abrir](agents/manager/design-orchestrator.agent.md) |
+| **JavaSage** | Mantém o BuildJava.ln, registra exercícios Java e revisa catálogo e documentação. | [Abrir](agents/manager/JavaSage.agent.md) |
+| **Project Manager** | Organiza objetivos, divide tarefas, acompanha decisões e coordena o trabalho. | [Abrir](agents/manager/project-manager.agent.md) |
 
 ## Como usar um agente
 
