@@ -1,5 +1,7 @@
 # agentes.code
 
+> **SINCRONIZAÇÃO AUTOMÁTICA: PAUSADA — 19/12/2026.** O workflow de descoberta agendada foi removido no reinício do repositório ([PR #7](https://github.com/duartexz-dev/agentes.code/pull/7)). A biblioteca agora é mantida manualmente; não há descoberta nem materialização automática. A última execução agendada anterior à remoção, [run #50466567246](https://github.com/duartexz-dev/agentes.code/actions/runs/50466567246), falhou durante a descoberta com HTTP 401 ao listar repositórios usando `SOURCE_READ_TOKEN`. O valor do secret não foi lido e não é possível determinar se a causa é validade, configuração ou permissões. Para reativar a sincronização, restaure um workflow, verifique os acessos dos tokens sem compartilhar seus valores, execute `workflow_dispatch` e confirme descoberta, materialização, geração do README e commit.
+
 **Uma biblioteca de agentes de IA para reutilizar em diferentes projetos.**
 
 O `agentes.code` reúne agentes independentes do projeto onde foram criados. A ideia é simples: encontrar um agente, entender o que ele faz e copiá-lo para o projeto em que será utilizado.
@@ -27,7 +29,13 @@ Ele contém:
 - plataforma e formato compatíveis;
 - origem e tags.
 
-**Estado atual:** o catálogo está vazio intencionalmente. Nenhum agente foi incluído nesta nova versão. As quatro categorias e o mecanismo de cópia estão preparados para receber agentes novos.
+**Estado atual:** há **1 agente em rascunho** (`arquiteto-de-agentes`, categoria Manager) e **nenhum agente disponível para instalação**. O rascunho permanece bloqueado pelo copiador até passar pela validação de qualidade.
+
+### Agentes registrados
+
+| ID | Agente | Categoria | Estado |
+| --- | --- | --- | --- |
+| `arquiteto-de-agentes` | Arquiteto de Agentes | Manager | Draft — não instalável |
 
 ## Como um agente será utilizado
 
@@ -42,9 +50,9 @@ meu-projeto/
 
 ### Opção 1 — Copiar manualmente
 
-Quando houver agentes no catálogo:
+Quando um agente estiver marcado como `available` no catálogo:
 
-1. Abra o arquivo do agente dentro de uma das pastas em `agents/`.
+1. Abra o arquivo de um agente marcado como `available` dentro de uma das pastas em `agents/`.
 2. Copie o conteúdo do arquivo.
 3. No projeto de destino, crie `.github/agents/`, caso ainda não exista.
 4. Crie um arquivo com o mesmo nome e cole o conteúdo.
@@ -57,23 +65,23 @@ O script `scripts/copy-agent.mjs` foi preparado para copiar um agente pelo ident
 Clone o repositório:
 
 ```bash
-git clone -b restart/agent-hub https://github.com/duartexz-dev/agentes.code.git
+git clone https://github.com/duartexz-dev/agentes.code.git
 cd agentes.code
 ```
 
-Liste os agentes disponíveis:
+Liste os agentes registrados:
 
 ```bash
 node scripts/copy-agent.mjs --list
 ```
 
-Depois que um agente for cadastrado, copie-o usando o ID exibido na listagem:
+Depois que um agente for marcado como `available`, copie-o usando o ID exibido na listagem:
 
 ```bash
 node scripts/copy-agent.mjs <agent-id> ../meu-projeto
 ```
 
-O script cria `.github/agents/` no destino, não executa as instruções do agente e não sobrescreve arquivos existentes sem a opção `--force`.
+O script cria `.github/agents/` no destino, não executa as instruções do agente e não sobrescreve arquivos existentes sem a opção `--force`. Apenas agentes com `status: "available"` podem ser copiados; rascunhos e agentes arquivados são recusados.
 
 **Requisitos:** Node.js 18 ou superior e uma pasta de projeto de destino que já exista.
 
@@ -81,19 +89,37 @@ O script cria `.github/agents/` no destino, não executa as instruções do agen
 
 ```text
 agentes.code/
+├── .github/
+│   ├── copilot-instructions.md
+│   └── workflows/
+│       └── validate-catalog.yml
 ├── agents/
 │   ├── code/
 │   ├── automations/
 │   ├── ideas/
 │   └── manager/
+│       └── arquiteto-de-agentes.agent.md
 ├── catalog/
 │   └── agents.json
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── ROADMAP.md
-└── scripts/
-    └── copy-agent.mjs
+├── scripts/
+│   └── copy-agent.mjs
+└── tests/
+    └── agent-catalog.test.mjs
 ```
+
+## Validar o catálogo
+
+Com Node.js 22 ou superior, execute:
+
+```bash
+node --check scripts/copy-agent.mjs
+node --test tests/agent-catalog.test.mjs
+```
+
+O GitHub Actions executa as mesmas verificações em pull requests e pushes na `main`. Elas validam metadados, categorias, caminhos, correspondência entre arquivos e catálogo e o bloqueio de agentes em rascunho.
 
 ## Como adicionar um agente
 
@@ -102,7 +128,8 @@ agentes.code/
 3. Defina no frontmatter o nome, a descrição, a plataforma e as ferramentas necessárias.
 4. Adicione os metadados do agente em `catalog/agents.json`, com um ID único e o caminho correto.
 5. Teste a cópia para um projeto de exemplo.
-6. Atualize a documentação, se necessário.
+6. Execute `node --test tests/agent-catalog.test.mjs`.
+7. Mude o estado para `available` somente depois de concluir a revisão e as validações específicas do agente.
 
 Não classifique um agente como universal apenas por seu nome. Revise suas instruções, dependências, permissões, compatibilidade e licença antes de publicá-lo.
 

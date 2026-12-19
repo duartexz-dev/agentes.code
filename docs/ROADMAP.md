@@ -7,20 +7,22 @@
 - [x] Centralizar os metadados em `catalog/agents.json`.
 - [x] Criar o copiador para instalar agentes em `.github/agents/`.
 - [x] Documentar como adicionar, encontrar e copiar agentes.
+- [x] Adicionar validação automatizada do catálogo e do copiador.
 
 ## Fase 2 — Primeiros agentes
 
+- [x] Adicionar o primeiro agente em rascunho na categoria Manager.
+- [x] Registrar o agente no JSON e na pasta correspondente.
 - [ ] Definir critérios de qualidade e compatibilidade.
+- [ ] Executar os cinco cenários de teste e preencher a rubrica do Arquiteto de Agentes.
+- [ ] Promover o primeiro agente para `available` somente após atingir o mínimo de 14/16.
 - [ ] Adicionar novos agentes a partir de fontes revisadas.
-- [ ] Registrar cada agente no JSON e na categoria correta.
-- [ ] Testar cada agente em um projeto separado antes de marcá-lo como disponível.
 
 ## Fase 3 — Qualidade e manutenção
 
-- [ ] Validar JSON, IDs, categorias e caminhos automaticamente.
-- [ ] Criar testes para o script de cópia.
 - [ ] Permitir copiar mais de um agente de uma vez.
 - [ ] Definir um modelo de contribuição.
+- [ ] Revisar periodicamente os agentes disponíveis e suas dependências.
 
 ## Fase 4 — Descoberta
 

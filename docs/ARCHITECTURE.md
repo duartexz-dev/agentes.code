@@ -2,40 +2,59 @@
 
 ## Objetivo
 
-Manter uma biblioteca de agentes de IA independentes do projeto onde foram criados. A pessoa deve conseguir encontrar um arquivo, compreender sua finalidade e copiá-lo para outro projeto.
+Manter uma biblioteca manual de agentes de IA independentes do projeto onde foram criados. A pessoa deve conseguir encontrar um arquivo, compreender sua finalidade e copiá-lo para outro projeto quando estiver aprovado.
 
 ## Estrutura
 
 ```text
+.github/
+├── copilot-instructions.md
+└── workflows/
+    └── validate-catalog.yml
+
 agents/
 ├── code/
 ├── automations/
 ├── ideas/
 └── manager/
+    └── arquiteto-de-agentes.agent.md
 
 catalog/
 └── agents.json
 
+docs/
+├── ARCHITECTURE.md
+└── ROADMAP.md
+
 scripts/
 └── copy-agent.mjs
+
+tests/
+└── agent-catalog.test.mjs
 ```
 
-Não existem pastas por projeto de origem. Os quatro diretórios são as únicas categorias funcionais.
+As quatro pastas dentro de `agents/` são categorias funcionais, não pastas por projeto de origem. Os arquivos `.agent.md` são as definições completas; o JSON guarda apenas os metadados.
 
 ## Catálogo JSON
 
-`catalog/agents.json` é a única fonte de metadados. Contém uma lista de categorias e uma lista de agentes. Cada entrada futura em `agents` deve incluir:
+`catalog/agents.json` é a única fonte de metadados. Cada entrada deve incluir:
 
 - `id`: identificador único usado no comando de cópia;
 - `name` e `description`: nome e finalidade;
 - `category`: `code`, `automations`, `ideas` ou `manager`;
 - `file`: caminho relativo ao arquivo `.agent.md`;
 - `platform` e `format`: compatibilidade e formato;
-- `status`: disponibilidade;
-- `origin`: procedência do agente;
+- `status`: `draft`, `available` ou `archived`;
+- `origin`: procedência;
 - `tags`: termos para organização e busca.
 
-O JSON não armazena o texto completo dos agentes. Cada agente fica em seu próprio arquivo.
+O copiador aceita somente agentes com `status: "available"`. Rascunhos e agentes arquivados aparecem na listagem, mas não podem ser instalados.
+
+## Estado atual
+
+Há um agente em rascunho, `arquiteto-de-agentes`, na categoria Manager. Ele ainda não está disponível para cópia porque a rubrica e os cenários de validação definidos no próprio perfil não têm resultados registrados. Nenhum agente está marcado como disponível.
+
+A descoberta automática foi pausada no reinício de 19/12/2026: o workflow agendado anterior foi removido. O catálogo é mantido manualmente. O workflow `validate-catalog.yml` verifica apenas a integridade do catálogo e não faz descoberta ou sincronização.
 
 ## Cópia para um projeto
 
@@ -53,9 +72,6 @@ O script não executa o conteúdo copiado. Exige que o diretório de destino exi
 2. Não crie pastas vinculadas ao projeto de origem.
 3. Preserve a atribuição e a procedência no JSON.
 4. Verifique formato e compatibilidade antes de publicar.
-5. O agente listado como disponível deve ter um arquivo existente.
-6. Revise instruções, permissões, dependências e licença antes de aceitar agentes externos.
-
-## Estado inicial
-
-O catálogo começa vazio intencionalmente. As quatro categorias e o mecanismo de cópia são a fundação para a inclusão posterior de novos agentes.
+5. Todo arquivo `.agent.md` em `agents/` deve ter exatamente uma entrada no catálogo.
+6. Todo agente marcado como disponível deve ter arquivo existente e passar pelas validações definidas para ele.
+7. Revise instruções, permissões, dependências e licença antes de aceitar agentes externos.
