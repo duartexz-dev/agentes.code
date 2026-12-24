@@ -1,6 +1,6 @@
 # agentes.code
 
-> **SINCRONIZAÇÃO AUTOMÁTICA: PAUSADA — última verificação em 23/12/2026.** O workflow de descoberta agendada foi removido no reinício do repositório ([PR #7](https://github.com/duartexz-dev/agentes.code/pull/7)). A biblioteca agora é mantida manualmente; não há descoberta nem materialização automática. A última execução agendada anterior à remoção, [run #50466567246](https://github.com/duartexz-dev/agentes.code/actions/runs/50466567246), falhou durante a descoberta com HTTP 401 ao listar repositórios usando `SOURCE_READ_TOKEN`. O valor do secret não foi lido e não é possível determinar se a causa é validade, configuração ou permissões. A árvore da branch padrão verificada em 23/12/2026 continua sem workflow de descoberta/sincronização; o workflow de validação proposto neste PR não substitui essa automação. Para reativá-la, restaure um workflow, verifique os acessos dos tokens sem compartilhar seus valores, execute `workflow_dispatch` e confirme descoberta, materialização, geração do README e commit.
+> **SINCRONIZAÇÃO AUTOMÁTICA: PAUSADA — última verificação em 24/12/2026.** O workflow de descoberta agendada foi removido no reinício do repositório ([PR #7](https://github.com/duartexz-dev/agentes.code/pull/7)). A biblioteca agora é mantida manualmente; não há descoberta nem materialização automática na branch padrão. A última execução agendada anterior à remoção, [run #50466567246](https://github.com/duartexz-dev/agentes.code/actions/runs/50466567246), falhou durante a descoberta: a listagem autenticada de repositórios retornou HTTP 401 ao usar `SOURCE_READ_TOKEN`. O valor do secret não foi lido e não é possível determinar se a causa é validade, configuração ou permissões. A árvore `main` verificada em 24/12/2026 continua sem workflow de descoberta/sincronização; o workflow de validação proposto neste PR não substitui essa automação. Para reativá-la, restaure um workflow, verifique os acessos dos tokens sem compartilhar seus valores, execute `workflow_dispatch` e confirme descoberta, materialização, geração do README e commit.
 
 **Uma biblioteca de agentes de IA para reutilizar em diferentes projetos.**
 
@@ -149,3 +149,11 @@ Não classifique um agente como universal apenas por seu nome. Revise suas instr
 ---
 
 Mantido por [@duartexz-dev](https://github.com/duartexz-dev).
+
+
+## Atualização de verificação — 24/12/2026
+
+- A branch padrão `main` continua sem diretório `.github/` e sem workflow de sincronização. A ausência foi confirmada pela árvore recursiva da branch padrão; o workflow `validate-catalog.yml` existe apenas nesta branch do PR e valida metadados/copiador, sem descobrir ou materializar agentes.
+- Não houve novo run de sincronização após a remoção documentada no PR #7. O último run agendado continua sendo [#50466567246](https://github.com/duartexz-dev/agentes.code/actions/runs/50466567246), de 19/12/2026. O log confirma HTTP 401 em `GET /user/repos` durante a descoberta com `SOURCE_READ_TOKEN`; checkout e 9/9 testes passaram, mas coleta, materialização, geração do README e commit não ocorreram. Nenhum valor secreto foi consultado.
+- O CI de validação desta branch, [run #51300405079](https://github.com/duartexz-dev/agentes.code/actions/runs/51300405079), passou em 23/12: checkout, Node.js, sintaxe e 5/5 testes do catálogo. Isso não comprova sincronização automática.
+- O estado permanece **PAUSADO** até que um workflow de sincronização seja restaurado e uma execução manual/agendada complete todas as etapas esperadas.
