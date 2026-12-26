@@ -22,5 +22,22 @@
       "description": "Coordenação, planejamento e gestão."
     }
   ],
-  "agents": []
+  "agents": [
+    {
+      "id": "arquiteto-de-agentes",
+      "name": "Arquiteto de Agentes",
+      "description": "Cria, audita e melhora agentes do GitHub Copilot com pesquisa, briefing e testes.",
+      "category": "manager",
+      "file": "agents/manager/arquiteto-de-agentes.agent.md",
+      "platform": "github-copilot",
+      "format": "agent.md",
+      "status": "draft",
+      "origin": "duartexz-dev/agentes.code",
+      "tags": [
+        "manager",
+        "agent-design",
+        "github-copilot"
+      ]
+    }
+  ]
 }
