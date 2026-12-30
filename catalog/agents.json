@@ -22,5 +22,25 @@
       "description": "Coordenação, planejamento e gestão."
     }
   ],
-  "agents": []
+  "agents": [
+    {
+      "id": "designer-ui-ux",
+      "name": "Designer UI/UX",
+      "description": "Audita, projeta e melhora interfaces UI/UX com evidências, acessibilidade, consistência visual e validação em navegador.",
+      "category": "ideas",
+      "file": "agents/ideas/designer-ui-ux.agent.md",
+      "platform": "github-copilot",
+      "format": "agent.md",
+      "status": "available",
+      "origin": "agentes.code",
+      "tags": [
+        "ui",
+        "ux",
+        "design",
+        "accessibility",
+        "frontend",
+        "testing"
+      ]
+    }
+  ]
 }
