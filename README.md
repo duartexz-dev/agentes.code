@@ -1,6 +1,6 @@
 # agentes.code
 
-> **SINCRONIZAÇÃO AUTOMÁTICA: PAUSADA — última verificação em 30/12/2026.** O workflow de descoberta agendada foi removido no reinício do repositório ([PR #7](https://github.com/duartexz-dev/agentes.code/pull/7)). A biblioteca agora é mantida manualmente; não há descoberta nem materialização automática na branch padrão. A última execução agendada anterior à remoção, [run #50466567246](https://github.com/duartexz-dev/agentes.code/actions/runs/50466567246), falhou durante a descoberta: a listagem autenticada de repositórios retornou HTTP 401 ao usar `SOURCE_READ_TOKEN`. O valor do secret não foi lido e não é possível determinar se a causa é validade, configuração ou permissões. A árvore `main` verificada em 30/12/2026 continua sem workflow de descoberta/sincronização; o workflow de validação proposto neste PR não substitui essa automação. Para reativá-la, restaure um workflow, verifique os acessos dos tokens sem compartilhar seus valores, execute `workflow_dispatch` e confirme descoberta, materialização, geração do README e commit.
+> **SINCRONIZAÇÃO AUTOMÁTICA: PAUSADA — última verificação em 31/12/2026.** O workflow de descoberta agendada foi removido no reinício do repositório ([PR #7](https://github.com/duartexz-dev/agentes.code/pull/7)). A biblioteca agora é mantida manualmente; não há descoberta nem materialização automática na branch padrão. A última execução agendada anterior à remoção, [run #50466567246](https://github.com/duartexz-dev/agentes.code/actions/runs/50466567246), falhou durante a descoberta: a listagem autenticada de repositórios retornou HTTP 401 ao usar `SOURCE_READ_TOKEN`. O valor do secret não foi lido e não é possível determinar se a causa é validade, configuração ou permissões. A árvore `main` verificada em 31/12/2026 continua sem workflow de descoberta/sincronização; o workflow de validação proposto neste PR não substitui essa automação. Para reativá-la, restaure um workflow, verifique os acessos dos tokens sem compartilhar seus valores, execute `workflow_dispatch` e confirme descoberta, materialização, geração do README e commit.
 
 **Uma biblioteca de agentes de IA para reutilizar em diferentes projetos.**
 
@@ -29,13 +29,14 @@ Ele contém:
 - plataforma e formato compatíveis;
 - origem e tags.
 
-**Estado atual:** há **1 agente em rascunho** (`arquiteto-de-agentes`, categoria Manager) e **nenhum agente disponível para instalação**. O rascunho permanece bloqueado pelo copiador até passar pela validação de qualidade.
+**Estado atual:** há **2 agentes registrados**: `designer-ui-ux` (Ideas, disponível para instalação) e `arquiteto-de-agentes` (Automations, em rascunho e não instalável).
 
 ### Agentes registrados
 
 | ID | Agente | Categoria | Estado |
 | --- | --- | --- | --- |
-| `arquiteto-de-agentes` | Arquiteto de Agentes | Manager | Draft — não instalável |
+| `designer-ui-ux` | Designer UI/UX | Ideas | Available — instalável |
+| `arquiteto-de-agentes` | Arquiteto de Agentes | Automations | Draft — não instalável |
 
 ## Como um agente será utilizado
 
@@ -96,9 +97,10 @@ agentes.code/
 ├── agents/
 │   ├── code/
 │   ├── automations/
+│   │   └── arquiteto-de-agentes.agent.md
 │   ├── ideas/
+│   │   └── designer-ui-ux.agent.md
 │   └── manager/
-│       └── arquiteto-de-agentes.agent.md
 ├── catalog/
 │   └── agents.json
 ├── docs/

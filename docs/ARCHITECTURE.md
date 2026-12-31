@@ -15,9 +15,10 @@ Manter uma biblioteca manual de agentes de IA independentes do projeto onde fora
 agents/
 ├── code/
 ├── automations/
+│   └── arquiteto-de-agentes.agent.md
 ├── ideas/
+│   └── designer-ui-ux.agent.md
 └── manager/
-    └── arquiteto-de-agentes.agent.md
 
 catalog/
 └── agents.json
@@ -52,7 +53,7 @@ O copiador aceita somente agentes com `status: "available"`. Rascunhos e agentes
 
 ## Estado atual
 
-Há um agente em rascunho, `arquiteto-de-agentes`, na categoria Manager. Ele ainda não está disponível para cópia porque a rubrica e os cenários de validação definidos no próprio perfil não têm resultados registrados. Nenhum agente está marcado como disponível.
+Há dois agentes registrados: `designer-ui-ux` na categoria Ideas, marcado como `available`, e `arquiteto-de-agentes` na categoria Automations, marcado como `draft`. O primeiro pode ser copiado; o segundo permanece bloqueado até que sua rubrica e seus cenários de validação tenham resultados registrados.
 
 A descoberta automática foi pausada no reinício de 19/12/2026: o workflow agendado anterior foi removido. O catálogo é mantido manualmente. O workflow `validate-catalog.yml` verifica apenas a integridade do catálogo e não faz descoberta ou sincronização.
 

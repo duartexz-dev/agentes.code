@@ -24,17 +24,36 @@
   ],
   "agents": [
     {
+      "id": "designer-ui-ux",
+      "name": "Designer UI/UX",
+      "description": "Audita, projeta e melhora interfaces UI/UX com evidências, acessibilidade, consistência visual e validação em navegador.",
+      "category": "ideas",
+      "file": "agents/ideas/designer-ui-ux.agent.md",
+      "platform": "github-copilot",
+      "format": "agent.md",
+      "status": "available",
+      "origin": "agentes.code",
+      "tags": [
+        "ui",
+        "ux",
+        "design",
+        "accessibility",
+        "frontend",
+        "testing"
+      ]
+    },
+    {
       "id": "arquiteto-de-agentes",
       "name": "Arquiteto de Agentes",
       "description": "Cria, audita e melhora agentes do GitHub Copilot com pesquisa, briefing e testes.",
-      "category": "manager",
-      "file": "agents/manager/arquiteto-de-agentes.agent.md",
+      "category": "automations",
+      "file": "agents/automations/arquiteto-de-agentes.agent.md",
       "platform": "github-copilot",
       "format": "agent.md",
       "status": "draft",
       "origin": "duartexz-dev/agentes.code",
       "tags": [
-        "manager",
+        "automations",
         "agent-design",
         "github-copilot"
       ]

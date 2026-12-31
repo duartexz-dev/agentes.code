@@ -11,8 +11,9 @@
 
 ## Fase 2 — Primeiros agentes
 
-- [x] Adicionar o primeiro agente em rascunho na categoria Manager.
-- [x] Registrar o agente no JSON e na pasta correspondente.
+- [x] Registrar o Designer UI/UX como disponível na categoria Ideas.
+- [x] Adicionar o Arquiteto de Agentes em rascunho na categoria Automations.
+- [x] Registrar ambos no JSON e nas pastas correspondentes.
 - [ ] Definir critérios de qualidade e compatibilidade.
 - [ ] Executar os cinco cenários de teste e preencher a rubrica do Arquiteto de Agentes.
 - [ ] Promover o primeiro agente para `available` somente após atingir o mínimo de 14/16.

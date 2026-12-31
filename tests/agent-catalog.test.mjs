@@ -54,8 +54,8 @@ test("repository-wide Copilot instructions use the supported path", () => {
   assert.equal(existsSync(path.join(root, "github", "copilot-instructions.md")), false);
 });
 
-test("the manager agent uses recognized tool aliases", () => {
-  const profile = readFileSync(path.join(root, "agents/manager/arquiteto-de-agentes.agent.md"), "utf8");
+test("the agent architect uses recognized tool aliases", () => {
+  const profile = readFileSync(path.join(root, "agents/automations/arquiteto-de-agentes.agent.md"), "utf8");
   assert.ok(profile.includes('tools: ["read", "edit", "search", "web", "github/*"]'));
 });
 
