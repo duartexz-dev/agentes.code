@@ -68,7 +68,7 @@ async function main() {
       return;
     }
     for (const agent of agents) {
-      console.log(`${agent.id.padEnd(28)} ${agent.category.padEnd(12)} ${agent.name}`);
+      console.log(`[${agent.status}] ${agent.id.padEnd(28)} ${agent.category.padEnd(12)} ${agent.name}`);
     }
     return;
   }

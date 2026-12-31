@@ -41,6 +41,22 @@
         "frontend",
         "testing"
       ]
+    },
+    {
+      "id": "arquiteto-de-agentes",
+      "name": "Arquiteto de Agentes",
+      "description": "Cria, audita e melhora agentes do GitHub Copilot com pesquisa, briefing e testes.",
+      "category": "automations",
+      "file": "agents/automations/arquiteto-de-agentes.agent.md",
+      "platform": "github-copilot",
+      "format": "agent.md",
+      "status": "draft",
+      "origin": "duartexz-dev/agentes.code",
+      "tags": [
+        "automations",
+        "agent-design",
+        "github-copilot"
+      ]
     }
   ]
 }
